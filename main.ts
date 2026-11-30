@@ -23,7 +23,7 @@ const BIO =
 
 // The gate refuses anything outside 1–160 characters or anything that is
 // only whitespace, so fail loudly here instead of shipping a dead entry.
-if (BIO.length < 1 || BIO.length > 160 || !/\S/.test(BIO)) {
+if (BIO.length < 1 || BIO.length > 160 || !/\S/.test(BIO) || BIO.includes("\n")) {
   throw new Error(`entry bio fails the 1-160 char gate: ${BIO.length} chars`);
 }
 
