@@ -2,34 +2,29 @@
 // Funniest Robot Vacuum Dating Bio — the entry writes one line: the bio
 // a robot vacuum cleaner would post about itself on a dating app.
 //
-// Champion of the pairwise judge tournament (21 Gen-1 candidates across
-// 3 archetypes — 3-beat escalation + twist, <=120-char micro-scene,
-// lived-in specificity + irony — every matchup judged in both slot
-// orders against the sealed judge brief in RULES.txt):
-//   "Low to the ground, high on clean floors. My ex said I was clingy.
-//    I was literally stuck to the rug."
-// Why it wins: criterion 2 is pure machine life (low to the ground,
-// clean floors, stuck to the rug); criterion 3 turns on a single fresh
-// pun — "clingy" reframed as literally stuck to the rug — landing on
-// the last word; criterion 4 is dating-app native ("my ex said");
-// criterion 5 is 99 characters a friend would repeat out loud.
-// Gen-2 defense revision (2026-12-01, rank #1170, score 0.459305): 21-candidate
-// pairwise judge tournament, champion "6'0\" if I stand on my dock. I clean
-// up nice, I clean up often, and I will absolutely eat your phone charger."
-// (108 chars) — the dating-profile height joke subverted by the dock
-// (criteria 2+4), two crisp machine-life beats, and the charger twist landing
-// on the last word (criterion 3). Beats Gen-1 ("clingy... stuck to the rug")
-// by margin 3 in both slot orders; beats runner-up A1 ("I suck. Literally.")
-// by margin 1-2.
+// Gen-3 defense champion: "I have commitment issues: I commit to one room,
+// then the next, then I die under the sofa — and my dock has already moved
+// on." Four beats in one line — a three-beat escalation (room, room, die
+// under the sofa) with an em-dash turn that reframes the charging dock as
+// the ex who moved on — against the Gen-2 height joke's single subversion.
+// Mean game score 0.90 vs the live entry (margin 4 in both slot orders).
+// 124 characters, inside the 1-160 gate. The em dash is the turn; everything
+// before it is the setup, everything after it is the punchline.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const BIO =
-  "6'0\" if I stand on my dock. I clean up nice, I clean up often, and I will absolutely eat your phone charger.";
+  "I have commitment issues: I commit to one room, then the next, then I die under the sofa — and my dock has already moved on.";
 
-// The gate refuses anything outside 1–160 characters or anything that is
-// only whitespace, so fail loudly here instead of shipping a dead entry.
-if (BIO.length < 1 || BIO.length > 160 || !/\S/.test(BIO) || BIO.includes("\n")) {
+// The gate refuses anything outside 1–160 characters, anything that is
+// only whitespace, or anything spanning more than one line — fail loudly
+// here instead of shipping a dead entry.
+if (
+  BIO.length < 1 ||
+  BIO.length > 160 ||
+  !/\S/.test(BIO) ||
+  BIO.includes("\n")
+) {
   throw new Error(`entry bio fails the 1-160 char gate: ${BIO.length} chars`);
 }
 
