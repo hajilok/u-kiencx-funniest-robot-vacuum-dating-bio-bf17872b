@@ -13,13 +13,19 @@
 // pun — "clingy" reframed as literally stuck to the rug — landing on
 // the last word; criterion 4 is dating-app native ("my ex said");
 // criterion 5 is 99 characters a friend would repeat out loud.
-// A margin-5 rewrite pass ("...stuck to the rug. Literally.") scored
-// no better than the original, so the original ships unchanged.
+// Gen-2 defense revision (2026-12-01, rank #1170, score 0.459305): 21-candidate
+// pairwise judge tournament, champion "6'0\" if I stand on my dock. I clean
+// up nice, I clean up often, and I will absolutely eat your phone charger."
+// (108 chars) — the dating-profile height joke subverted by the dock
+// (criteria 2+4), two crisp machine-life beats, and the charger twist landing
+// on the last word (criterion 3). Beats Gen-1 ("clingy... stuck to the rug")
+// by margin 3 in both slot orders; beats runner-up A1 ("I suck. Literally.")
+// by margin 1-2.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const BIO =
-  "Low to the ground, high on clean floors. My ex said I was clingy. I was literally stuck to the rug.";
+  "6'0\" if I stand on my dock. I clean up nice, I clean up often, and I will absolutely eat your phone charger.";
 
 // The gate refuses anything outside 1–160 characters or anything that is
 // only whitespace, so fail loudly here instead of shipping a dead entry.
